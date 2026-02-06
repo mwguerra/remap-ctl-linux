@@ -1,0 +1,20 @@
+# remap-ctl systemd service template
+# The installer (remap-ctl.sh install) generates the actual service file
+# with the correct user and config path substituted.
+
+[Unit]
+Description=remap-ctl key remapper daemon
+After=systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/remap-ctl /home/USERNAME/.config/remap-ctl/config.json
+Restart=on-failure
+RestartSec=3
+Nice=-10
+User=USERNAME
+SupplementaryGroups=input
+
+[Install]
+WantedBy=multi-user.target
